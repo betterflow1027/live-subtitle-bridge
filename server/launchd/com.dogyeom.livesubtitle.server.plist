@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  실시간 이중 자막 서버 LaunchAgent 템플릿.
+  @로 둘러싼 자리표시자는 server/install.sh 가 실제 경로로 바꿔
+  ~/Library/LaunchAgents/com.dogyeom.livesubtitle.server.plist 에 설치한다.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.dogyeom.livesubtitle.server</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@PYTHON@</string>
+    <string>-m</string>
+    <string>live_subtitle_bridge</string>
+    <string>--config</string>
+    <string>@DATA_DIR@/config.json</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>@SERVER_DIR@</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>@HOME@/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>@HOME@</string>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>@LOG_DIR@/server.log</string>
+  <key>StandardErrorPath</key>
+  <string>@LOG_DIR@/server.err.log</string>
+</dict>
+</plist>
